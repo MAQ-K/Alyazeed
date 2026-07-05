@@ -1,0 +1,95 @@
+/* ============================================================
+   ALYAZEED — Custom Style Enhancements
+   Applied on top of the template without changing layout
+   ============================================================ */
+
+/* ---- Smooth scroll ---- */
+html {
+	scroll-behavior: smooth;
+}
+
+/* ---- Service / product cards — hover lift ---- */
+.service-box.style3 {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-box.style3:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 12px 32px rgba(11, 56, 60, 0.18);
+}
+
+/* ---- Site buttons — smoother transitions ---- */
+.site-button {
+	transition: background-color 0.25s ease, color 0.25s ease,
+	            transform 0.2s ease, box-shadow 0.25s ease !important;
+}
+.site-button:hover {
+	box-shadow: 0 6px 20px rgba(11, 56, 60, 0.25) !important;
+}
+
+/* ---- WhatsApp floating button — pulse animation ---- */
+@keyframes wa-pulse {
+	0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+	70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.whatsapp-btn {
+	animation: wa-pulse 2.2s infinite;
+}
+
+/* ---- Navigation links — underline slide-in on hover ---- */
+.header-nav .nav > li > a {
+	position: relative;
+}
+.header-nav .nav > li > a::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 0;
+	height: 2px;
+	background: var(--color-secondry);
+	transition: width 0.3s ease;
+}
+.header-nav .nav > li > a:hover::after,
+.header-nav .nav > li.active > a::after {
+	width: 100%;
+	right: auto;
+	left: 0;
+}
+
+/* ---- Section headings — subtle left accent line ---- */
+.section-head h2,
+.dlab-separator-outer h2 {
+	position: relative;
+}
+
+/* ---- Image hover zoom inside cards ---- */
+.service-box.style3 .dlab-media img,
+.dlab-box .dlab-media img {
+	transition: transform 0.45s ease;
+}
+.service-box.style3:hover .dlab-media img,
+.dlab-box:hover .dlab-media img {
+	transform: scale(1.05);
+}
+.service-box.style3 .dlab-media,
+.dlab-box .dlab-media {
+	overflow: hidden;
+}
+
+/* ---- Footer links — softer hover color ---- */
+footer a {
+	transition: color 0.2s ease, opacity 0.2s ease;
+}
+footer a:hover {
+	opacity: 0.85;
+}
+
+/* ---- Focus outlines for accessibility ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--color-secondry);
+	outline-offset: 3px;
+}
